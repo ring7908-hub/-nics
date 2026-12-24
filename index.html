@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>국립기후과학원</title>
+	<link rel="icon" href="favicon.svg" type="image/svg+xml">
+	<link rel="preload" href="assets/fonts/PretendardGOV-Regular-main.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="assets/fonts/PretendardGOV-SemiBold-main.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="assets/css/fonts.css">
+	<link rel="stylesheet" href="assets/css/tokens.css">
+	<link rel="stylesheet" href="assets/css/common.css">
+	<link rel="stylesheet" href="assets/css/layout.css">
+	<link rel="stylesheet" href="assets/lib/swiper-14/swiper-bundle.min.css">
+	<link rel="stylesheet" href="assets/css/template.css">
+	<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<!-- 메인만 헤더가 비주얼 위에 투명하게 얹힌다. -->
+<body class="page_main">
+	<div id="wrap">
+		<div id="u_skip">
+			<a href="#gnb">메뉴 영역으로 바로가기</a>
+			<a href="#container">본문 영역으로 바로가기</a>
+		</div>
+
+		<!-- header -->
+		<header id="header">
+			<div class="masthead_area">
+				<div class="inner">
+					<img src="assets/images/common/flag_kr.svg" alt="" width="24" height="16" class="flag">
+					<p class="txt">이 누리집은 대한민국 공식 전자정부 누리집입니다.</p>
+				</div>
+			</div>
+
+			<div class="header_wrap">
+				<div class="inner">
+					<div class="nav_area">
+						<h1 class="logo_area">
+							<a href="index.html">
+								<!-- 투명 헤더에선 흰 로고, 바탕이 생기면 원래 로고 -->
+								<img src="assets/images/common/logo_white.svg" alt="국립기후과학원" width="197" height="57" class="logo_white">
+								<img src="assets/images/common/logo.svg" alt="국립기후과학원" width="197" height="57" class="logo_color">
+							</a>
+						</h1>
+
+						<nav id="gnb" class="gnb" aria-label="주 메뉴">
+							<ul>
+								<!-- [전달] 메뉴 이름 · 순서는 현행 홈페이지(gir.go.kr)와 같다. 실제 경로를 넣는다. 1차는 제 화면이 없어 첫 하위 메뉴로 잇는다. .lnb_intro 의 설명 문구는 [샘플] -->
+								<li data-gnb-menu>
+									<a href="#">정보마당</a>
+									<div class="lnb_panel">
+										<div class="lnb_intro">
+											<p class="tit">정보마당</p>
+											<p class="desc">온실가스 통계와 지침, 보고서를<br>한곳에서 확인하세요.</p>
+										</div>
+										<ul class="lnb">
+											<li><a href="#">국가·지역 온실가스 통계</a></li>
+											<li><a href="#">명세서 배출량 통계</a></li>
+											<li>
+												<a href="#">지침/가이드라인</a>
+												<ul class="depth3">
+													<li><a href="#">법령/지침</a></li>
+													<li><a href="#">가이드라인</a></li>
+												</ul>
+											</li>
+											<li><a href="#">배출권거래정보</a></li>
+											<li><a href="#">국가보고서</a></li>
+											<li><a href="#">연구보고서</a></li>
+											<li><a href="#">저널(기후변화와 탄소중립)</a></li>
+										</ul>
+									</div>
+								</li>
+								<li data-gnb-menu>
+									<a href="#">알림마당</a>
+									<div class="lnb_panel">
+										<div class="lnb_intro">
+											<p class="tit">알림마당</p>
+											<p class="desc">새로운 소식과 공고를<br>빠르게 전해드립니다.</p>
+										</div>
+										<ul class="lnb">
+											<li><a href="#">공지사항</a></li>
+											<li><a href="#">채용공고</a></li>
+											<li><a href="#">입찰공고</a></li>
+											<li><a href="#">보도자료</a></li>
+											<li>
+												<a href="#">홍보자료</a>
+												<ul class="depth3">
+													<li><a href="#">홍보동영상</a></li>
+													<li><a href="#">홍보자료</a></li>
+												</ul>
+											</li>
+										</ul>
+									</div>
+								</li>
+								<li data-gnb-menu>
+									<a href="#">기관소개</a>
+									<div class="lnb_panel">
+										<div class="lnb_intro">
+											<p class="tit">기관소개</p>
+											<p class="desc">데이터와 과학으로<br>기후정책의 기반을 만듭니다.</p>
+										</div>
+										<ul class="lnb">
+											<li><a href="#">인사말</a></li>
+											<li>
+												<a href="#">연혁/역대 센터장</a>
+												<ul class="depth3">
+													<li><a href="#">연혁</a></li>
+													<li><a href="#">역대 센터장</a></li>
+												</ul>
+											</li>
+											<li><a href="#">주요기능</a></li>
+											<li>
+												<a href="#">업무안내</a>
+												<ul class="depth3">
+													<li><a href="#">국가온실가스인벤토리총괄관리</a></li>
+													<li><a href="#">국가온실가스종합정보관리체계운영</a></li>
+													<li><a href="#">온실가스감축목표설정 체계적 지원</a></li>
+													<li><a href="#">글로벌 온실가스 감축협력</a></li>
+												</ul>
+											</li>
+											<li><a href="#">조직/인원</a></li>
+											<li><a href="#">업무검색</a></li>
+											<li><a href="#">찾아오시는 길</a></li>
+										</ul>
+									</div>
+								</li>
+								<li data-gnb-menu>
+									<a href="#">정보공개</a>
+									<div class="lnb_panel">
+										<div class="lnb_intro">
+											<p class="tit">정보공개</p>
+											<p class="desc">기관의 행정정보를<br>투명하게 공개합니다.</p>
+										</div>
+										<ul class="lnb">
+											<li><a href="#">공개·비공개정보</a></li>
+											<li><a href="#">정보공개제도 안내</a></li>
+											<li><a href="#" target="_blank" rel="noopener" title="새 창 열림">정보목록</a></li>
+											<li><a href="#">사전정보공개</a></li>
+											<li>
+												<a href="#">행정정보공개</a>
+												<ul class="depth3">
+													<li><a href="#">업무추진비</a></li>
+													<li><a href="#">수의계약현황</a></li>
+												</ul>
+											</li>
+										</ul>
+									</div>
+								</li>
+							</ul>
+							<!-- 전체메뉴 아래에 흐르는 꾸밈 문구. 새소식 띠와 같은 문구다 -->
+							<div class="gnb_flow" aria-hidden="true">
+								<div class="track">
+									<span>CLIMATE SCIENCE ✱ DATA ✱</span>
+									<span>CLIMATE SCIENCE ✱ DATA ✱</span>
+									<span>CLIMATE SCIENCE ✱ DATA ✱</span>
+									<span>CLIMATE SCIENCE ✱ DATA ✱</span>
+								</div>
+							</div>
+						</nav>
+					</div>
+
+					<div class="util_area">
+						<a href="#" class="btn_lang" lang="en" title="영문 사이트">ENG</a>
+						<div class="btn_wrap">
+							<button type="button" class="btn_srch" data-srch-toggle="srch_layer" aria-controls="srch_layer" aria-expanded="false"><span class="sr_only">통합검색</span></button>
+							<button type="button" class="btn_gnb" data-gnb-toggle="gnb" aria-controls="gnb" aria-expanded="false"><span class="sr_only">전체메뉴</span></button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- 통합검색 — 헤더 돋보기를 누르면 헤더 아래로 열리고, 돋보기는 닫기(X)로 바뀐다 -->
+			<div class="srch_layer" id="srch_layer" hidden>
+				<div class="srch_box">
+					<div class="inner">
+						<p class="srch_tit">통합검색</p>
+						<!-- [전달] 검색 결과 화면 주소 -->
+						<form class="srch_form" role="search" action="#" method="get">
+							<label for="srch_keyword" class="sr_only">검색어</label>
+							<input type="search" id="srch_keyword" name="keyword" placeholder="검색어를 입력하세요" autocomplete="off">
+							<button type="submit" class="btn_submit"><span class="sr_only">검색</span></button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</header>
+		<!-- // header -->
+
+		<main id="container">
+			<!-- 메인 비주얼 -->
+			<section class="sec_visual" aria-labelledby="tit_visual">
+				<div class="visual_bg" aria-hidden="true"></div>
+
+				<!-- 같은 사진을 능선 모양으로 오려 한 겹 더 얹는다. 카피 아랫부분이 능선 뒤로 걸린다 (z-index 로 카피와 바로가기 사이에 낀다) -->
+				<div class="visual_front" aria-hidden="true"></div>
+
+				<div class="inner">
+					<div class="visual_txt_box">
+						<p class="visual_sub">국가 온실가스 통계부터 감축목표 지원까지</p>
+						<h2 class="tit_visual" id="tit_visual">데이터와 과학으로<br>기후정책의 기반을 만듭니다</h2>
+					</div>
+
+					<ul class="lst_shortcut">
+						<!-- [전달] 시스템 주소 -->
+						<li><a href="#" target="_blank" rel="noopener" title="새 창 열림">NGMS</a></li>
+						<li><a href="#" target="_blank" rel="noopener" title="새 창 열림">ETRS</a></li>
+						<li><a href="#" target="_blank" rel="noopener" title="새 창 열림">ORS</a></li>
+						<li><a href="#" target="_blank" rel="noopener" title="새 창 열림">GIRS</a></li>
+						<li><a href="#" target="_blank" rel="noopener" title="새 창 열림">IRS</a></li>
+					</ul>
+				</div>
+
+				<aside class="widget_area" aria-label="팝업존과 퀵메뉴">
+					<button type="button" class="btn_fold" aria-expanded="true" aria-controls="widget_inner"><span class="sr_only">위젯 접기</span></button>
+					<div class="widget_inner" id="widget_inner">
+						<div class="widget_box popup" data-popup-zone>
+							<h3 class="widget_tit">Popup Zone</h3>
+							<div class="group_popup swiper">
+								<ul class="popup_list swiper-wrapper">
+									<!-- [샘플] 팝업 4건. 이미지 권장 크기 800 × 920 (팝업존 400 × 460 의 2배, 아래 80px 은 제목 줄에 덮인다) -->
+									<li class="swiper-slide" data-title="「제13차 국제 온실가스 컨퍼런스」 개최"><a href="#"><img src="assets/images/main/popup01.jpg" alt="제13차 국제 온실가스 컨퍼런스 2022년 8월 11일 목요일 JW 메리어트 동대문 스퀘어 서울" width="494" height="700"></a></li>
+									<li class="swiper-slide" data-title="[샘플] 국가 온실가스 통계 보고서 발간"><a href="#"><img src="assets/images/main/popup02.jpg" alt="[샘플] 국가 온실가스 통계 보고서 발간" width="800" height="920"></a></li>
+									<li class="swiper-slide" data-title="[샘플] 온실가스 통계 전문가 교육생 모집"><a href="#"><img src="assets/images/main/popup03.jpg" alt="[샘플] 온실가스 통계 전문가 교육생 모집" width="800" height="920"></a></li>
+									<li class="swiper-slide" data-title="[샘플] 기후과학 아이디어 공모전"><a href="#"><img src="assets/images/main/popup04.jpg" alt="[샘플] 기후과학 아이디어 공모전" width="800" height="920"></a></li>
+								</ul>
+								<div class="popup_ctrl_box">
+									<p class="popup_tit" aria-live="polite"><span class="txt">「제13차 국제 온실가스 컨퍼런스」 개최</span></p>
+									<div class="ctrl_wrap">
+										<span class="count"><b class="current">1</b> /<span class="total">4</span></span>
+										<div class="btn_wrap">
+											<button type="button" class="btn_prev"><span class="sr_only">이전 팝업</span></button>
+											<button type="button" class="btn_pause" aria-pressed="false"><span class="sr_only">자동 넘김 정지</span></button>
+											<button type="button" class="btn_next"><span class="sr_only">다음 팝업</span></button>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="widget_box quick">
+							<h3 class="widget_tit">Quick Menu</h3>
+							<ul class="lst_quick">
+								<!-- [전달] 바로가기 주소 -->
+								<li><a href="#" class="ico_chart">온실가스 통계<span class="more_ico" aria-hidden="true"></span></a></li>
+								<li><a href="#" class="ico_document">명세서 배출량 통계<span class="more_ico" aria-hidden="true"></span></a></li>
+								<li><a href="#" class="ico_trade">배출권거래정보<span class="more_ico" aria-hidden="true"></span></a></li>
+								<li><a href="#" class="ico_report">국가보고서<span class="more_ico" aria-hidden="true"></span></a></li>
+							</ul>
+						</div>
+					</div>
+				</aside>
+
+				<div class="scroll_guide" aria-hidden="true">
+					<span class="txt">Scroll</span>
+					<span class="line"></span>
+				</div>
+			</section>
+
+			<!-- 비전 — 지구 사진이 화면 가득 커지며 3대 목표 배경으로 이어진다 -->
+			<section class="sec_vision" aria-labelledby="tit_vision">
+				<div class="vision_box">
+					<p class="label">Vision</p>
+					<!-- 줄마다 글자색이 채워진다. 줄바꿈 위치를 시안대로 고정하려고 줄을 span 으로 나눈다 -->
+					<h2 class="tit_vision" id="tit_vision">
+						<span class="line" data-fill>저탄소 녹색경제를 위한</span>
+						<span class="line" data-fill>글로벌 온실가스 종합 싱크탱크 구현</span>
+					</h2>
+					<p class="vision_desc" data-reveal>정확한 데이터와 과학적 분석으로 국가 탄소중립의 길을 설계하고, <br>세계와 그 경험을 나눕니다.</p>
+				</div>
+				<div class="vision_scene" data-vision-scene>
+					<div class="vision_sticky">
+						<div class="vision_img" aria-hidden="true"></div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 3대 목표 — 화면을 고정한 채 스크롤로 01 → 02 → 03 -->
+			<section class="sec_goal" aria-labelledby="tit_goal" data-goal>
+				<h2 class="sr_only" id="tit_goal">3대 목표</h2>
+				<div class="goal_sticky" data-step="1">
+					<div class="goal_bg" aria-hidden="true">
+						<span class="bg bg01 is_active"></span>
+						<span class="bg bg02"></span>
+						<span class="bg bg03"></span>
+					</div>
+
+					<!-- 유리 패널. 숫자 자리는 흐림 없이 배경이 비친다 -->
+					<div class="goal_glass is_enter" aria-hidden="true">
+						<span class="goal_num">01</span>
+					</div>
+
+					<div class="txt_box">
+						<p class="label">Goals</p>
+						<div class="goal_panel is_active" id="goal_panel01" role="tabpanel" aria-labelledby="goal_tab01">
+							<h3 class="tit">국가온실가스<br>종합관리체계 구축</h3>
+							<ol class="lst_task">
+								<li><span class="num">01</span>신규 국제지침에 기반한 국가 통계 구축</li>
+								<li><span class="num">02</span>지자체 탄소중립 지원 위한 지역별 통계 구축</li>
+								<li><span class="num">03</span>배출권거래제 운영 지원 및 활성화</li>
+								<li><span class="num">04</span>국제감축등록부 시스템 구축</li>
+							</ol>
+							<a href="#" class="link_more dark">자세히 보기<span class="sr_only"> : 국가온실가스 종합관리체계 구축</span><span class="more_ico" aria-hidden="true"></span></a>
+						</div>
+						<div class="goal_panel" id="goal_panel02" role="tabpanel" aria-labelledby="goal_tab02" hidden>
+							<h3 class="tit">과학적 분석을 통한 온실가스<br>감축목표 수립·달성 지원</h3>
+							<ol class="lst_task">
+								<li><span class="num">01</span>국가 온실가스 감축목표 수립 지원</li>
+								<li><span class="num">02</span>연도별 온실가스 감축목표 이행 지원</li>
+								<li><span class="num">03</span>국가 온실가스 감축목표 객관성·신뢰성 강화</li>
+								<li><span class="num">04</span>탄소중립 이행 위한 정책적·기술적 기반 강화</li>
+							</ol>
+							<a href="#" class="link_more dark">자세히 보기<span class="sr_only"> : 감축목표 수립·달성 지원</span><span class="more_ico" aria-hidden="true"></span></a>
+						</div>
+						<div class="goal_panel" id="goal_panel03" role="tabpanel" aria-labelledby="goal_tab03" hidden>
+							<h3 class="tit">온실가스 감축을 위한<br> 글로벌 협력체계 구축</h3>
+							<ol class="lst_task">
+								<li><span class="num">01</span>파리협정에 따른 국가의무 성실이행·협상대응</li>
+								<li><span class="num">02</span>개도국 역량배양을 통한 국제협력 내실화</li>
+								<li><span class="num">03</span>국제사회 온실가스 감축 동향 분석 강화</li>
+							</ol>
+							<a href="#" class="link_more dark">자세히 보기<span class="sr_only"> : 글로벌 협력체계 구축</span><span class="more_ico" aria-hidden="true"></span></a>
+						</div>
+					</div>
+
+					<div class="goal_thumb" role="tablist" aria-label="3대 목표">
+						<button type="button" class="thumb thumb01" role="tab" id="goal_tab01" aria-controls="goal_panel01" aria-selected="true"><span class="sr_only">01 종합관리체계 구축</span></button>
+						<button type="button" class="thumb thumb02" role="tab" id="goal_tab02" aria-controls="goal_panel02" aria-selected="false" tabindex="-1"><span class="sr_only">02 감축목표 수립·달성 지원</span></button>
+						<button type="button" class="thumb thumb03" role="tab" id="goal_tab03" aria-controls="goal_panel03" aria-selected="false" tabindex="-1"><span class="sr_only">03 글로벌 협력체계 구축</span></button>
+					</div>
+				</div>
+			</section>
+
+			<!-- 핵심기능 -->
+			<section class="sec_function" aria-labelledby="tit_function" data-function-slider>
+				<div class="inner">
+					<div class="top_area" data-reveal>
+						<div class="group_head">
+							<p class="label">Functions</p>
+							<h2 class="tit" id="tit_function">핵심기능으로 보는 국립기후과학원</h2>
+						</div>
+						<div class="ctrl_box">
+							<span class="count" aria-live="polite"><b class="current">01</b> / <span class="total">06</span></span>
+							<div class="btn_wrap">
+								<button type="button" class="btn_prev"><span class="sr_only">이전 기능</span></button>
+								<button type="button" class="btn_next"><span class="sr_only">다음 기능</span></button>
+							</div>
+						</div>
+					</div>
+					<div class="slide_wrap swiper">
+						<!-- [샘플] 카드 제목 · 설명 -->
+						<ul class="lst_function swiper-wrapper">
+							<li class="card_function swiper-slide" data-reveal>
+								<a href="#">
+									<span class="img"><img src="assets/images/main/function01.jpg" alt="" width="1034" height="450" loading="lazy"></span>
+									<span class="tit_box"><span class="num">01</span><strong class="tit">국가 온실가스 정보관리</strong></span>
+									<span class="desc">국제 기준에 따라 국가 온실가스 배출·흡수량을 산정·검증하고, <br>국가 인벤토리를 매년 공표합니다.</span>
+								</a>
+							</li>
+							<li class="card_function swiper-slide" data-reveal>
+								<a href="#">
+									<span class="img"><img src="assets/images/main/function02.jpg" alt="" width="1034" height="450" loading="lazy"></span>
+									<span class="tit_box"><span class="num">02</span><strong class="tit">목표관리제·배출권거래제</strong></span>
+									<span class="desc">업체가 제출한 명세서 배출량을 검토해 온실가스·에너지 목표관리제와 <br>배출권거래제 운영을 지원합니다.</span>
+								</a>
+							</li>
+							<li class="card_function swiper-slide" data-reveal>
+								<a href="#">
+									<span class="img"><img src="assets/images/main/function03.jpg" alt="" width="1034" height="450" loading="lazy"></span>
+									<span class="tit_box"><span class="num">03</span><strong class="tit">감축목표 설정</strong></span>
+									<span class="desc">배출 전망과 감축 수단을 분석해 국가·부문별 감축목표 설정과 <br>연도별 이행을 지원합니다.</span>
+								</a>
+							</li>
+							<li class="card_function swiper-slide" data-reveal>
+								<a href="#">
+									<span class="img"><img src="assets/images/main/function04.jpg" alt="" width="1034" height="450" loading="lazy"></span>
+									<span class="tit_box"><span class="num">04</span><strong class="tit">감축 조사·연구</strong></span>
+									<span class="desc">새 국제 지침에 맞춰 통계 산정방법을 고도화하고, <br>국내·외 온실가스 감축 수단을 조사·연구합니다.</span>
+								</a>
+							</li>
+							<li class="card_function swiper-slide" data-reveal>
+								<a href="#">
+									<span class="img"><img src="assets/images/main/function05.jpg" alt="" width="1034" height="450" loading="lazy"></span>
+									<span class="tit_box"><span class="num">05</span><strong class="tit">국제협력</strong></span>
+									<span class="desc">파리협정에 따른 국가 의무 이행과 협상에 <br>대응하고, 개도국의 감축 역량 강화를 지원합니다.</span>
+								</a>
+							</li>
+							<li class="card_function swiper-slide" data-reveal>
+								<a href="#">
+									<span class="img"><img src="assets/images/main/function06.jpg" alt="" width="1034" height="450" loading="lazy"></span>
+									<span class="tit_box"><span class="num">06</span><strong class="tit">국제 탄소시장 연계</strong></span>
+									<span class="desc">국제감축등록부를 구축하고, <br>국제 배출권거래 시장과의 연계를 준비합니다.</span>
+								</a>
+							</li>
+						</ul>
+						<div class="progress_box" aria-hidden="true"><span class="bar"></span></div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 영상 -->
+			<section class="sec_video" aria-labelledby="tit_video" data-video>
+				<div class="video_inner">
+					<div class="inner">
+						<div class="top_area" data-reveal>
+							<div class="group_head">
+								<p class="label video">Video</p>
+								<h2 class="tit" id="tit_video">영상으로 만나는 기후과학</h2>
+							</div>
+							<a href="#" class="link_more dark">영상 더보기<span class="more_ico" aria-hidden="true"></span></a>
+						</div>
+						<div class="video_wrap" data-reveal>
+							<div class="body_box">
+								<!-- 영상과 제목은 한 묶음이다. 좁아져도 제목이 영상 바로 밑에 남는다 -->
+								<div class="player_box">
+									<div class="player_area">
+										<img src="assets/images/main/video01.jpg" alt="" width="1280" height="720" loading="lazy" class="poster">
+										<!-- [전달] 영상 주소가 정해지면 재생 동작을 붙인다 -->
+										<button type="button" class="btn_play"><span class="sr_only">영상 재생 : <span class="play_tit">제17차 국제 온실가스 컨퍼런스 - 국문 하이라이트</span></span></button>
+									</div>
+									<p class="video_caption">제17차 국제 온실가스 컨퍼런스 - 국문 하이라이트</p>
+								</div>
+								<!-- [샘플] 재생목록 -->
+								<ul class="lst_playlist">
+									<li>
+										<button type="button" aria-current="true" data-poster="assets/images/main/video01.jpg">
+											<span class="thumb"><img src="assets/images/main/video_thumb01.jpg" alt="" width="280" height="156" loading="lazy"></span>
+											<span class="item_txt">
+												<span class="state_now">재생중</span>
+												<span class="tit">제17차 국제 온실가스 컨퍼런스 - 국문 하이라이트</span>
+												<span class="date">2026.12.02</span>
+											</span>
+										</button>
+									</li>
+									<li>
+										<button type="button" data-poster="assets/images/main/video_thumb02.jpg">
+											<span class="thumb"><img src="assets/images/main/video_thumb02.jpg" alt="" width="280" height="156" loading="lazy"></span>
+											<span class="item_txt">
+												<span class="state_now">재생중</span>
+												<span class="tit">제16차 국제 온실가스 컨퍼런스 - 국문 하이라이트</span>
+												<span class="date">2026.11.05</span>
+											</span>
+										</button>
+									</li>
+									<li>
+										<button type="button" data-poster="assets/images/main/video_thumb03.jpg">
+											<span class="thumb"><img src="assets/images/main/video_thumb03.jpg" alt="" width="280" height="156" loading="lazy"></span>
+											<span class="item_txt">
+												<span class="state_now">재생중</span>
+												<span class="tit">2023년 국가 온실가스 잠정배출량</span>
+												<span class="date">2026.10.24</span>
+											</span>
+										</button>
+									</li>
+									<li>
+										<button type="button" data-poster="assets/images/main/video_thumb04.jpg">
+											<span class="thumb"><img src="assets/images/main/video_thumb04.jpg" alt="" width="280" height="156" loading="lazy"></span>
+											<span class="item_txt">
+												<span class="state_now">재생중</span>
+												<span class="tit">상쇄등록부시스템(ORS) 블록체인</span>
+												<span class="date">2026.10.16</span>
+											</span>
+										</button>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 새소식 -->
+			<section class="sec_news" aria-labelledby="tit_news">
+				<div class="marquee" aria-hidden="true">
+					<div class="track">
+						<span>CLIMATE SCIENCE ✱ DATA ✱</span>
+						<span>CLIMATE SCIENCE ✱ DATA ✱</span>
+					</div>
+				</div>
+				<div class="inner">
+					<div class="news_inner">
+						<div class="group_head" data-reveal>
+							<div class="tit_wrap">
+								<p class="label">News</p>
+								<h2 class="tit" id="tit_news">국립기후과학원의 새 소식을<span>빠르게 확인해 보세요.</span></h2>
+							</div>
+							<a href="#" class="link_more">소식 더보기<span class="more_ico" aria-hidden="true"></span></a>
+						</div>
+						<div class="body_box" data-news-tab data-reveal>
+							<div class="tab_area" role="tablist" aria-label="새소식 분류">
+								<button type="button" role="tab" id="news_tab01" aria-controls="news_panel" aria-selected="true">전체</button>
+								<button type="button" role="tab" id="news_tab02" aria-controls="news_panel" aria-selected="false" tabindex="-1">공지사항</button>
+								<button type="button" role="tab" id="news_tab03" aria-controls="news_panel" aria-selected="false" tabindex="-1">보도자료</button>
+								<button type="button" role="tab" id="news_tab04" aria-controls="news_panel" aria-selected="false" tabindex="-1">입찰공고</button>
+								<button type="button" role="tab" id="news_tab05" aria-controls="news_panel" aria-selected="false" tabindex="-1">채용공고</button>
+							</div>
+							<!-- [전달] 탭을 바꾸면 이 목록을 그 분류 글로 바꿔 그린다 -->
+							<div class="news_panel" id="news_panel" role="tabpanel" aria-labelledby="news_tab01">
+								<ul class="lst_news">
+									<li>
+										<a href="#">
+											<span class="item_txt">
+												<strong class="tit">[취소 공고] 국가 온실가스 계수 산정체계 고도화 방안 연구 입찰</strong>
+												<span class="desc">온실가스종합정보센터 공고 제2026-74호 국가 온실가스 계수 산정체계 고도화 방안 연구를 [취소 공고] 하오니 자세한 사항은 나라장터에서 해당 공고를 확인하시기 바랍니다.</span>
+											</span>
+											<span class="item_date"><span class="badge_new" title="새 글">N</span><time datetime="2026-12-08">2026-12-08</time></span>
+										</a>
+									</li>
+									<li>
+										<a href="#">
+											<span class="item_txt">
+												<strong class="tit">국제 전문가 한자리에 모여 에너지 대전환과 온실가스 대응 고도화 논의</strong>
+												<span class="desc">온실가스종합정보센터·에너지경제연구원, 기후·에너지 국제 학술회(컨퍼런스) 개최</span>
+											</span>
+											<span class="item_date"><span class="badge_new" title="새 글">N</span><time datetime="2026-12-03">2026-12-03</time></span>
+										</a>
+									</li>
+									<li>
+										<a href="#">
+											<span class="item_txt">
+												<strong class="tit">[입찰] 탄소중립사회 전환을 위한 국가 온실가스 감축경로 관리방안 연구 재공고</strong>
+												<span class="desc">온실가스종합정보센터 공고 제2026-72호 탄소중립사회 전환을 위한 국가 온실가스 감축경로 관리방안 연구를 [재공고] 하오니 자세한 사항은 나라장터에서 해당 공고를 확인하시기 바랍니다.</span>
+											</span>
+											<span class="item_date"><time datetime="2026-11-27">2026-11-27</time></span>
+										</a>
+									</li>
+									<li>
+										<a href="#">
+											<span class="item_txt">
+												<strong class="tit">「기후·에너지 공동 컨퍼런스」 개최</strong>
+												<span class="desc">에너지경제연구원과 함께 12월 2일 기후·에너지 공동 국제 학술회의를 개최합니다.</span>
+											</span>
+											<span class="item_date"><time datetime="2026-11-27">2026-11-27</time></span>
+										</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<a href="#wrap" class="btn_top"><span class="txt" aria-hidden="true">TOP</span><span class="sr_only">맨 위로</span></a>
+
+		<!-- footer -->
+		<footer id="footer">
+			<div class="family_area">
+				<div class="inner">
+					<!-- [전달] 기관 목록 -->
+					<div class="family_box">
+						<button type="button" class="btn_family" aria-expanded="false" aria-controls="family01">관장기관</button>
+						<ul class="family_list" id="family01" hidden>
+							<li><a href="#" target="_blank" rel="noopener" title="새 창 열림">기후에너지환경부</a></li>
+						</ul>
+					</div>
+					<div class="family_box">
+						<button type="button" class="btn_family" aria-expanded="false" aria-controls="family02">관계기관</button>
+						<ul class="family_list" id="family02" hidden>
+							<li><a href="#" target="_blank" rel="noopener" title="새 창 열림">[샘플] 관계기관</a></li>
+						</ul>
+					</div>
+					<div class="family_box">
+						<button type="button" class="btn_family" aria-expanded="false" aria-controls="family03">해외기관</button>
+						<ul class="family_list" id="family03" hidden>
+							<li><a href="#" target="_blank" rel="noopener" title="새 창 열림">[샘플] 해외기관</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<div class="footer_wrap">
+				<div class="inner">
+					<p class="f_logo"><img src="assets/images/common/logo.svg" alt="기후에너지환경부 국립기후과학원" width="197" height="57" loading="lazy"></p>
+					<div class="f_info">
+						<address>
+							<p class="addr">충북 청주시 흥덕구 오송읍 오송생명8로 227 오송바이오프라자 4·5층</p>
+							<ul class="lst_tel">
+								<li><span class="team">기획총괄팀</span><a href="tel:043-714-7503" class="tel">043-714-7503</a></li>
+								<li><span class="team">정보관리팀</span><a href="tel:043-714-7521" class="tel">043-714-7521</a></li>
+								<li><span class="team">감축목표팀</span><a href="tel:043-714-7562" class="tel">043-714-7562</a></li>
+							</ul>
+						</address>
+						<ul class="f_sns">
+							<li><a href="#" class="ico_blog" target="_blank" rel="noopener" title="새 창 열림"><span class="sr_only">네이버 블로그</span></a></li>
+							<li><a href="#" class="ico_facebook" target="_blank" rel="noopener" title="새 창 열림"><span class="sr_only">페이스북</span></a></li>
+							<li><a href="#" class="ico_youtube" target="_blank" rel="noopener" title="새 창 열림"><span class="sr_only">유튜브</span></a></li>
+						</ul>
+					</div>
+					<div class="f_bottom_area">
+						<ul class="f_link">
+							<li><a href="#" class="is_strong">개인정보 처리방침</a></li>
+							<li><a href="#">영상정보처리기기 운영·관리 방침</a></li>
+							<li><a href="#">저작권 정책</a></li>
+							<li><a href="#">오시는 길</a></li>
+							<li><a href="#">사이트맵</a></li>
+						</ul>
+						<p class="copyright">COPYRIGHT(C) 2026 국립기후과학원. ALL RIGHTS RESERVED.</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="identifier_area">
+				<div class="inner">
+					<img src="assets/images/common/logo_ministry.svg" alt="기후에너지환경부" width="285" height="55" loading="lazy" class="logo">
+					<p class="txt">이 누리집은 기후에너지환경부 소속기관 누리집입니다.</p>
+				</div>
+			</div>
+		</footer>
+		<!-- // footer -->
+	</div>
+
+	<script src="assets/lib/swiper-14/swiper-bundle.min.js"></script>
+	<script src="assets/js/common.js"></script>
+	<script src="assets/js/main.js"></script>
+</body>
+</html>

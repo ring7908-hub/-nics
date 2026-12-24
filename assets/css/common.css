@@ -1,0 +1,44 @@
+@charset "utf-8";
+/* common.css — 리셋 · 폰트 · 유틸리티 */
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;font:inherit}
+html{overflow-x:hidden;font-size:62.5%;-webkit-text-size-adjust:none;text-size-adjust:none}
+/* 최소 폭 320px — 가장 작은 폰이자 접근성에서 화면이 유지돼야 하는 폭. 이보다 좁으면 더 줄이지 않고 가로로 스크롤한다 */
+@media (max-width:319px){
+	html{overflow-x:auto}
+}
+body{min-width:32rem;min-height:100vh;background-color:var(--color-gray00);font-family:var(--font-family);font-size:var(--fs-body-md);font-weight:var(--fw-regular);line-height:1.5;letter-spacing:-0.025rem;color:var(--color-gray70);word-break:break-all;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+::selection{background:var(--color-point50);color:var(--color-gray00)}
+button{margin:0;padding:0;border:none;background:none;font:inherit;color:inherit;cursor:pointer}
+input,textarea,select{border:none;background:none;font:inherit;color:inherit;-webkit-appearance:none;-moz-appearance:none;appearance:none;outline:none}
+button,input,select,textarea{box-sizing:border-box;font-family:var(--font-family);font-weight:var(--fw-regular)}
+textarea{min-height:12rem;resize:none}
+textarea::placeholder,input::placeholder{color:var(--color-gray50)}
+input[type=text],input[type=password],input[type=search],input[type=date],input[type=number],input[type=tel],input[type=email],select,textarea{height:var(--emmt-h-sm);padding:0 var(--emmt-p-sm);border:1px solid var(--color-gray30);border-radius:var(--br-sm);background:var(--color-gray00);font-family:var(--font-family);font-size:inherit;line-height:var(--emmt-h-sm)}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{margin:0;-webkit-appearance:none}
+img,picture,video,canvas,svg{display:block;max-width:100%;image-rendering:-webkit-optimize-contrast;-webkit-user-drag:none}
+ul,ol,dl{margin:0;padding:0;list-style:none}
+table{width:100%;border-collapse:collapse;border-spacing:0;table-layout:fixed}
+form,fieldset{margin:0;padding:0;border:0}
+address,em,i{font-style:normal}
+strong,b{font-weight:var(--fw-semibold)}
+.sr_only,.blind,caption{position:absolute!important;width:0.1rem!important;height:0.1rem!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;white-space:nowrap!important;clip:rect(0,0,0,0)!important}
+.sr_only:focus,.blind:focus,caption:focus{position:static!important;z-index:1000;width:auto!important;height:auto!important;margin:1rem 0;padding:1rem;background-color:var(--color-gray10);color:var(--color-gray100)}
+
+/* 키보드접근성 초점표시 */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{transition:none!important;outline:2px dotted var(--color-ui)!important;outline-offset:2px!important}
+
+/* 초점 안잡힐때 */
+/* a:focus{outline:0 !important;outline-offset:2px !important}
+a:focus::before{content:"";display:block;position:absolute;top:0;left:0;width:100%;height:100%;border:2px dotted var(--color-ui)} */
+
+::-webkit-scrollbar{width:0.6rem;height:0.6rem}
+::-webkit-scrollbar-track{background-color:var(--color-gray10)}
+::-webkit-scrollbar-thumb{border-radius:1rem;background-color:var(--color-gray40)}
+::-webkit-scrollbar-thumb:hover{background-color:var(--color-gray50)}
+.hide,[hidden]{display:none!important}
+
+/* 마우스 클릭 초점은 표시하지 않음 (키보드 초점은 위 focus-visible 규칙) */
+a:focus:not(:focus-visible),button:focus:not(:focus-visible),input:focus:not(:focus-visible),textarea:focus:not(:focus-visible),select:focus:not(:focus-visible){outline:0}
+a{color:inherit;text-decoration:none}
+

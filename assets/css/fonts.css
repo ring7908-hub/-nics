@@ -1,0 +1,57 @@
+@charset "utf-8";
+/* fonts.css — 웹폰트
+   Pretendard GOV 는 한 파일이 2MB 라 둘로 나눴다. 이름도 따로 두고 --font-family(tokens.css)에 나란히 적는다.
+   Pretendard GOV       자주 쓰는 한글 2,350자 · 영문 · 숫자 · 기호
+   Pretendard GOV Extra 그 밖의 한글 · 한자. 앞 폰트에 없는 글자가 화면에 나올 때만 받는다.
+                        unicode-range 가 없으면 두 폰트에 다 없는 기호(✱ 등) 때문에도 받는다 */
+@font-face{
+	font-family:"Pretendard GOV";
+	font-weight:400;
+	font-style:normal;
+	font-display:swap;
+	src:url("../fonts/PretendardGOV-Regular-main.woff2") format("woff2")
+}
+@font-face{
+	font-family:"Pretendard GOV";
+	font-weight:600;
+	font-style:normal;
+	font-display:swap;
+	src:url("../fonts/PretendardGOV-SemiBold-main.woff2") format("woff2")
+}
+@font-face{
+	font-family:"Pretendard GOV Extra";
+	font-weight:400;
+	font-style:normal;
+	font-display:swap;
+	src:url("../fonts/PretendardGOV-Regular-extra.woff2") format("woff2");
+	unicode-range:U+180-36F,U+400-1FFF,U+2070-209F,U+20C0-20FF,U+2300-245F,U+27C0-2FFF,U+3040-312F,U+3190-FEFF,U+10000-10FFFF
+}
+@font-face{
+	font-family:"Pretendard GOV Extra";
+	font-weight:600;
+	font-style:normal;
+	font-display:swap;
+	src:url("../fonts/PretendardGOV-SemiBold-extra.woff2") format("woff2");
+	unicode-range:U+180-36F,U+400-1FFF,U+2070-209F,U+20C0-20FF,U+2300-245F,U+27C0-2FFF,U+3040-312F,U+3190-FEFF,U+10000-10FFFF
+}
+@font-face{
+	font-family:"Poppins";
+	font-weight:300;
+	font-style:normal;
+	font-display:swap;
+	src:url("../fonts/poppins-latin-300-normal.woff2") format("woff2")
+}
+@font-face{
+	font-family:"Poppins";
+	font-weight:500;
+	font-style:normal;
+	font-display:swap;
+	src:url("../fonts/poppins-latin-500-normal.woff2") format("woff2")
+}
+@font-face{
+	font-family:"Poppins";
+	font-weight:600;
+	font-style:normal;
+	font-display:swap;
+	src:url("../fonts/poppins-latin-600-normal.woff2") format("woff2")
+}

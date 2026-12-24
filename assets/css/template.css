@@ -1,0 +1,22 @@
+@charset "utf-8";
+/* template.css — 공통 컴포넌트 */
+
+/* 입력요소 상태 */
+input[type=search]{transition:border-color 0.2s ease,background-color 0.2s ease}
+input[type=search]:disabled,input[type=search][readonly]{background-color:var(--color-bg-sub);color:var(--color-gray50);cursor:not-allowed}
+
+/* 새 글 표시. 기호(N)는 aria-hidden, 뜻은 sr_only 로 쓴다. */
+.badge_new{display:inline-flex;align-items:center;justify-content:center;width:var(--icon-size-md);height:var(--icon-size-md);border-radius:var(--br-sm);background-color:var(--color-danger);font-size:var(--fs-body-xsm);line-height:1;color:var(--color-gray00);vertical-align:middle}
+
+/* 버튼 묶음 */
+.btn_wrap{display:flex;align-items:center;justify-content:center;gap:var(--emmt-p-sm)}
+
+/* 더보기 링크 — 글자 + 둥근 아이콘. 어두운 바탕에서는 .dark */
+/* <a href="#" class="link_more">더보기<span class="more_ico" aria-hidden="true"></span></a> */
+.link_more{display:inline-flex;align-items:center;gap:var(--gap-12);font-size:var(--fs-body-md);font-weight:var(--fw-semibold);color:var(--color-gray90)}
+.link_more .more_ico{display:inline-flex;flex:none;align-items:center;justify-content:center;width:3.6rem;height:3.6rem;border:0.1rem solid var(--color-gray90);border-radius:var(--br-full);transition:background-color 0.3s ease}
+.link_more .more_ico::before{content:"";display:inline-block;width:var(--icon-size-md);height:var(--icon-size-md);background-color:var(--color-gray90);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-image:var(--ico-add);mask-image:var(--ico-add);transition:transform 0.3s ease}
+/* 원은 두고 안쪽 아이콘만 돌린다 */
+.link_more:hover .more_ico::before,.link_more:focus-visible .more_ico::before{transform:rotate(90deg)}
+.link_more.dark{color:var(--color-gray00)}
+.link_more.dark .more_ico{border-color:var(--color-gray00);background-color:var(--color-gray00)}

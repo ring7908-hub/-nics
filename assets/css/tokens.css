@@ -1,0 +1,134 @@
+@charset "utf-8";
+/* tokens.css — 디자인 토큰 (:root CSS 변수) */
+
+/* ═══════════════════════════════════════════════════════════
+   디자인 토큰 — 여기 값만 바꾸면 전체 스타일에 반영된다.
+   ═══════════════════════════════════════════════════════════ */
+
+:root{
+	/* ── color : point ── */
+	/* 청록 계열. 섹션 라벨 · 진행 막대 · 퀵메뉴 글자 · TOP 버튼에 쓴다. 기준은 50 (#00758f, 흰 바탕 5.3:1) */
+	--color-point30:#81e3f8;
+	--color-point40:#009cc0;
+	--color-point50:#00758f;
+	--color-point80:#004453;
+	/* ── color : state (성공 · 경고 · 오류 · 정보) ── */
+	--color-danger:#de3412;
+	/* ── color : grayscale ── */
+	--color-gray00:#ffffff;
+	--color-gray05:#fafafa;
+	--color-gray10:#f5f5f5;
+	--color-gray20:#e4e4e4;
+	--color-gray30:#d8d8d8;
+	--color-gray40:#bfbfbf;
+	--color-gray50:#81848b;
+	--color-gray60:#6a6d71;
+	--color-gray70:#464c53;
+	--color-gray80:#2d2d2d;
+	--color-gray90:#17181c;
+	--color-gray100:#110e13;
+	/* ── color : 용도별 semantic ── */
+	--color-bg-sub:var(--color-gray05);
+	--color-bg-gray:var(--color-gray10);
+	--color-border:var(--color-gray30);
+	/* 컴포넌트가 고르는 색(선택 · 현재 · hover · 초점) */
+	--color-ui:var(--color-gray80);
+	/* ── font ── */
+	--font-family:'Pretendard GOV','Pretendard GOV Extra',-apple-system,'Malgun Gothic','맑은 고딕',helvetica,'Apple SD Gothic Neo',sans-serif;
+	/* 영문 · 숫자 보조 글꼴. 섹션 라벨 · 카운터 · 큰 숫자에 쓴다 (Figma 텍스트 스타일 point 묶음) */
+	--font-family-point:'Poppins',var(--font-family);
+	--fw-medium:500;
+	--fw-regular:400;
+	--fw-semibold:600;
+	/* ── icon size ── */
+	--icon-size-sm:1.6rem;
+	--icon-size-md:2rem;
+	--icon-size-lg:2.4rem;
+	--icon-size-xlg:3.2rem;
+	/* ── element : 높이 · 안쪽여백 ── */
+	--emmt-p-sm:.8rem;
+	/* ── gap ── */
+	--gap-2:.2rem;
+	--gap-4:.4rem;
+	--gap-8:.8rem;
+	--gap-12:1.2rem;
+	--gap-16:1.6rem;
+	--gap-20:2rem;
+	--gap-24:2.4rem;
+	--gap-32:3.2rem;
+	--gap-40:4rem;
+	--gap-48:4.8rem;
+	--gap-64:6.4rem;
+	--gap-80:8rem;
+	/* ── border-radius ── */
+	--br-sm:.4rem;
+	--br-md:.6rem;
+	--br-lg:.8rem;
+	--br-xlg:1.2rem;
+	--br-full:99.9rem;
+	/* ── 화면 폭에 따라 바뀌는 값 (글자 크기 · 레이아웃) ──
+	     좁은 화면 값은 아래 반응형 토큰에서 바꾼다. */
+	--fs-display-lg:6.4rem;
+	--fs-display-md:4.4rem;
+	--fs-display-sm:3.6rem;
+	--fs-heading-lg:3.2rem;
+	--fs-heading-md:2.4rem;
+	--fs-heading-xsm:1.7rem;
+	--fs-body-lg:1.9rem;
+	--fs-body-md:1.7rem;
+	--fs-body-sm:1.5rem;
+	--fs-body-xsm:1.3rem;
+	--emmt-h-md:4.8rem;
+	--emmt-h-sm:4rem;
+	--inner-spacing:2.4rem;
+	--wide-spacing:clamp(var(--inner-spacing),calc((100% - 164.8rem) / 2 + var(--inner-spacing)),5.2rem); /* 헤더 좌우 여백. 넓은 화면은 시안 5.2rem, 좁아지면 본문(.inner) 시작선과 같다 */
+	--header-h:9.2rem;
+	--masthead-h:3.2rem; /* 전자정부 누리집 표시 띠 */
+	--sec-padding:16rem; /* 메인 구역 위아래 · 좌우 여백 (Figma sec-padding) */
+	/* ── 아이콘 마스크 ──
+	     assets/images/common 의 svg 를 가리킨다. 색은 mask 라 background-color 로 바꾼다.
+	     file:// 로 열면 마스크가 same-origin 에 막혀 안 보인다 — 로컬 서버로 확인한다.
+	     아이콘을 추가·교체하려면 svg 를 넣고 여기에 --ico-이름 을 적는다. */
+	--ico-add:url("../images/common/ico_add.svg");
+	--ico-arrow:url("../images/common/ico_arrow.svg");
+	--ico-arrow_right:url("../images/common/ico_arrow_right.svg");
+	--ico-asterisk:url("../images/common/ico_asterisk.svg");
+	--ico-blog:url("../images/common/ico_blog.svg");
+	--ico-chart:url("../images/common/ico_chart.svg");
+	--ico-chevron:url("../images/common/ico_chevron.svg");
+	--ico-document:url("../images/common/ico_document.svg");
+	--ico-external:url("../images/common/ico_external.svg");
+	--ico-facebook:url("../images/common/ico_facebook.svg");
+	--ico-globe:url("../images/common/ico_globe.svg");
+	--ico-report:url("../images/common/ico_report.svg");
+	--ico-trade:url("../images/common/ico_trade.svg");
+	--ico-video:url("../images/common/ico_video.svg");
+	--ico-youtube:url("../images/common/ico_youtube.svg");
+	--ico-arrow_up:url("../images/common/ico_arrow_up.svg");
+	--ico-close:url("../images/common/ico_close.svg");
+	--ico-menu:url("../images/common/ico_menu.svg");
+	--ico-pause:url("../images/common/ico_pause.svg");
+	--ico-play:url("../images/common/ico_play.svg");
+	--ico-search:url("../images/common/ico_search.svg");
+}
+
+/* 반응형 토큰 */
+
+@media (max-width:1024px){
+	:root{
+		--header-h:6.4rem;
+		--sec-padding:8rem;
+	}
+}
+
+@media (max-width:768px){
+	:root{
+		--inner-spacing:1.6rem;
+		--emmt-h-sm:4.4rem;
+		--fs-display-lg:4.4rem;
+		--fs-display-md:3.2rem;
+		--fs-display-sm:2.8rem;
+		--fs-heading-lg:2.4rem;
+		--fs-heading-md:2.2rem;
+	}
+}

@@ -1,0 +1,366 @@
+@charset "utf-8";
+/* layout.css — 레이아웃 · 본문 폭 래퍼 */
+
+/* 화면 틀 · 바로가기 링크 */
+#wrap{display:flex;flex-direction:column;min-height:100vh}
+#u_skip{position:fixed;top:0;left:0;z-index:9999;width:100%;text-align:center}
+#u_skip a{display:flex;background-color:var(--color-gray90)}
+#u_skip a:not(:focus),#u_skip a:not(:hover){position:absolute!important;width:0.1rem!important;height:0.1rem!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;white-space:nowrap!important;clip:rect(0,0,0,0)!important}
+#u_skip a:focus,#u_skip a:hover{position:relative!important;top:0;left:0;z-index:9999;align-items:center;justify-content:center;width:100%!important;height:var(--emmt-h-md)!important;font-size:1.5rem;color:var(--color-gray00);text-align:center;outline:2px solid var(--color-ui);outline-offset:-0.4rem}
+#container{flex:1 1 auto}
+
+/* 헤더 */
+/* 헤더는 본문보다 넓게 쓴다 (화면 양끝에서 wide-spacing 만큼). 푸터는 본문 폭(.inner) 그대로다 */
+#header .inner{max-width:none;padding:0 var(--wide-spacing)}
+#header{position:relative;z-index:100;background-color:var(--color-gray00);transition:background-color 0.3s ease}
+
+/* 전자정부 누리집 표시 띠 */
+.masthead_area{height:var(--masthead-h);background-color:#eef2f7}
+.masthead_area .inner{display:flex;align-items:center;gap:var(--gap-8);height:100%}
+.masthead_area .flag{flex:none;width:var(--icon-size-lg);height:var(--icon-size-sm)}
+.masthead_area .txt{font-size:var(--fs-body-sm);color:var(--color-gray90)}
+
+.header_wrap{border-bottom:0.1rem solid var(--color-gray20)}
+.header_wrap > .inner{display:flex;align-items:center;justify-content:space-between;gap:var(--gap-80);height:var(--header-h)}
+#header .logo_area{flex:none}
+#header .logo_area a{display:block}
+/* img 에 width 속성이 있어 height 만 바꾸면 비율이 어긋난다. width:auto 를 같이 둔다 */
+#header .logo_area img{width:auto;height:5.3rem}
+#header .logo_white{display:none}
+
+/* 로고+메뉴 묶음 대 유틸 묶음. 둘로만 나뉘니 space-between 하나로 끝난다 */
+#header .nav_area{display:flex;align-items:center;gap:var(--gap-80)}
+#header .util_area{display:flex;flex:none;align-items:center;gap:var(--gap-16);color:var(--color-gray90)}
+#header .btn_lang{display:inline-flex;align-items:center;gap:var(--gap-4);padding:0.6rem 1.4rem;border-radius:var(--br-full);background-color:var(--color-point80);font-size:var(--fs-body-sm);font-weight:var(--fw-semibold);color:var(--color-gray00)}
+#header .btn_lang::before{content:"";display:inline-block;width:var(--icon-size-md);height:var(--icon-size-md);background-color:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-image:var(--ico-globe);mask-image:var(--ico-globe)}
+#header .util_area .btn_wrap{display:flex;align-items:center;gap:var(--gap-12)}
+#header .btn_srch,#header .btn_gnb{display:inline-flex;align-items:center;justify-content:center;width:var(--icon-size-xlg);height:var(--icon-size-xlg);border-radius:var(--br-md)}
+#header .btn_srch::before,#header .btn_gnb::before{content:"";display:inline-block;width:var(--icon-size-xlg);height:var(--icon-size-xlg);background-color:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+#header .btn_srch::before{-webkit-mask-image:var(--ico-search);mask-image:var(--ico-search)}
+#header .btn_srch[aria-expanded=true]::before{-webkit-mask-image:var(--ico-close);mask-image:var(--ico-close)}
+#header .btn_gnb::before{-webkit-mask-image:var(--ico-menu);mask-image:var(--ico-menu)}
+#header .btn_gnb[aria-expanded=true]::before{-webkit-mask-image:var(--ico-close);mask-image:var(--ico-close)}
+
+/* 메인 — 맨 위에서는 비주얼 위에 투명하게 얹고, 조금이라도 스크롤하면 흰 바탕(.is_fixed)으로 바꾼다 — 투명한 채로 내리면 비주얼 글자 · 버튼과 메뉴 글자가 겹친다.
+   사진이 꽉 찬 3대 목표에서는 다시 투명하다 (main.js) */
+.page_main #header{position:fixed;top:0;left:0;width:100%;min-width:32rem;background-color:transparent}
+.page_main #container{padding-top:var(--masthead-h)}
+.page_main #header:not(.is_fixed) .header_wrap{border-bottom-color:transparent}
+.page_main #header:not(.is_fixed) .logo_white{display:block}
+.page_main #header:not(.is_fixed) .logo_color{display:none}
+.page_main #header:not(.is_fixed) .util_area,.page_main #header:not(.is_fixed) .gnb > ul > li > a{color:var(--color-gray00)}
+.page_main #header.is_fixed{background-color:var(--color-gray00)}
+
+@media (max-width:1200px){
+	.header_wrap > .inner,#header .nav_area{gap:var(--gap-40)}
+}
+
+@media (max-width:1024px){
+	.header_wrap > .inner,#header .nav_area{gap:var(--gap-16)}
+	#header .logo_area img{height:4rem}
+	.masthead_area .txt{font-size:var(--fs-body-xsm)}
+	/* 아이콘 크기와 자리는 그대로 두고 누르는 자리만 44px 로 넓힌다 */
+	#header .util_area .btn_wrap{gap:0;margin:0 -0.6rem}
+	#header .btn_srch,#header .btn_gnb{width:4.4rem;height:4.4rem}
+	/* 좁은 헤더에서는 빼고 모바일 메뉴를 열었을 때만 보인다 */
+	#header:not(.is_gnb_open) .btn_lang{display:none}
+}
+
+/* 통합검색 레이어 — 헤더 아래를 딤으로 덮고 맨 위에 검색창을 붙인다 */
+.srch_layer{position:absolute;top:100%;left:0;width:100%;height:100vh;background-color:rgba(0,0,0,0.6);animation:srchDim 0.3s ease}
+.srch_layer .srch_box{padding:var(--gap-48) 0 var(--gap-64);background-color:var(--color-gray00);animation:srchBox 0.3s ease}
+.srch_layer .srch_tit{margin-bottom:var(--gap-24);font-size:var(--fs-heading-lg);font-weight:var(--fw-semibold);color:var(--color-gray90);text-align:center}
+.srch_layer .srch_form{position:relative;max-width:80rem;margin:0 auto}
+.srch_layer .srch_form input[type=search]{width:100%;height:6.4rem;padding:0 7.2rem 0 var(--gap-32);border:0.2rem solid var(--color-gray90);border-radius:var(--br-full);font-size:var(--fs-body-lg);color:var(--color-gray90)}
+/* 열리면 바로 초점이 들어간다. 공통 점선이 테두리와 겹쳐 두 줄로 보여서 테두리 색으로 초점을 알린다 */
+.srch_layer .srch_form input[type=search]:focus-visible{border-color:var(--color-point50);outline:0!important}
+.srch_layer .srch_form input[type=search]::-webkit-search-cancel-button{display:none}
+.srch_layer .btn_submit{display:flex;align-items:center;justify-content:center;position:absolute;top:0.8rem;right:var(--gap-12);width:var(--emmt-h-md);height:var(--emmt-h-md);border-radius:var(--br-full);color:var(--color-gray90)}
+.srch_layer .btn_submit::before{content:"";display:inline-block;width:var(--icon-size-lg);height:var(--icon-size-lg);background-color:currentColor;-webkit-mask:var(--ico-search) center/contain no-repeat;mask:var(--ico-search) center/contain no-repeat}
+@keyframes srchDim{
+	0%{background-color:rgba(0,0,0,0)}
+	100%{background-color:rgba(0,0,0,0.6)}
+}
+@keyframes srchBox{
+	0%{opacity:0;transform:translateY(-2rem)}
+	100%{opacity:1;transform:none}
+}
+
+@media (max-width:768px){
+	.srch_layer .srch_box{padding:var(--gap-32) 0 var(--gap-40)}
+	.srch_layer .srch_form input[type=search]{height:5.6rem;padding:0 6.4rem 0 var(--gap-24)}
+	.srch_layer .btn_submit{top:0.4rem;right:var(--gap-8)}
+}
+@media (prefers-reduced-motion:reduce){
+	.srch_layer,.srch_layer .srch_box{animation:none}
+}
+
+/* gnb — 하위 메뉴는 .lnb. 후손 선택자로 잡으면 .lnb 까지 걸린다 */
+.gnb > ul{display:flex;align-items:center;gap:var(--gap-16)}
+.gnb > ul > li{position:relative}
+.gnb > ul > li > a{display:flex;align-items:center;height:5.6rem;padding:0 var(--gap-16);font-size:var(--fs-body-lg);font-weight:var(--fw-semibold);white-space:nowrap;color:var(--color-gray90)}
+.gnb > ul > li:hover > a,.gnb > ul > li.is_open > a{color:var(--color-ui)}
+
+/* 현재 화면의 메뉴. aria-current=page 를 단 링크가 강조된다 */
+.gnb > ul > li > a[aria-current=page]{font-weight:var(--fw-semibold);color:var(--color-ui)}
+.gnb > ul > li > a[aria-current=page]::after{content:"";position:absolute;right:0;bottom:-0.1rem;left:0;height:0.3rem;background-color:var(--color-ui)}
+.gnb .lnb{display:none;position:absolute;top:100%;left:0;z-index:200;min-width:16rem;padding:0.8rem 0;border:0.1rem solid var(--color-gray20);border-radius:var(--br-sm);background-color:var(--color-gray00);box-shadow:0 0.4rem 1.2rem rgba(0,0,0,0.08)}
+
+.gnb .lnb > li > a{display:flex;align-items:center;justify-content:space-between;gap:0.8rem;width:100%;padding:0.6rem 1.6rem;font-size:var(--fs-body-md);color:var(--color-gray70);text-align:left;white-space:nowrap}
+.gnb .lnb > li > a:hover,.gnb .lnb > li > a:focus{background-color:var(--color-gray05);color:var(--color-gray90)}
+.gnb .lnb > li > a[aria-current=page]{font-weight:var(--fw-semibold);color:var(--color-ui)}
+
+/* 3뎁스 */
+.gnb .depth3{padding:0.2rem 0 0.6rem 1.6rem}
+.gnb .depth3 a{display:block;position:relative;padding:0.5rem 1.6rem 0.5rem 1rem;font-size:var(--fs-body-sm);color:var(--color-gray60);white-space:nowrap}
+.gnb .depth3 a::before{content:"";position:absolute;top:1.3rem;left:0;width:0.4rem;height:0.1rem;background-color:var(--color-gray40)}
+.gnb .depth3 a:hover,.gnb .depth3 a:focus{color:var(--color-ui)}
+.gnb .depth3 a[aria-current=page]{font-weight:var(--fw-semibold);color:var(--color-ui)}
+.gnb .depth3 a[aria-current=page]::before{background-color:var(--color-ui)}
+
+.gnb_flow{display:none}
+
+@media (min-width:1025px){
+	/* 1차 하나를 펼친 메뉴판 — 헤더 폭 전체로 편다. 기준이 #header 가 되도록 li 의 relative 를 풀고, 현재 메뉴 밑줄의 기준은 a 로 옮긴다.
+	   왼쪽은 1차 제목과 설명, 세로선 오른쪽은 하위 메뉴. 세로선은 첫 1차 메뉴의 글자 시작선(--gnb-start = 로고 + 간격)에 맞춘다 */
+	.gnb{--gnb-start:27.9rem}
+	.gnb:not(.is_open) > ul{gap:0;margin-left:-0.8rem}
+	.gnb > ul > li{position:static}
+	/* 헤더 높이를 다 채워야 마우스가 메뉴판으로 내려가는 사이에 닫히지 않는다 */
+	.gnb:not(.is_open) > ul > li > a{position:relative;height:var(--header-h);padding:0 var(--gap-24);font-size:2.1rem;transition:color 0.3s ease}
+	.gnb:not(.is_open) > ul > li:hover > a,.gnb:not(.is_open) > ul > li.is_open > a,.gnb:not(.is_open) > ul > li > a[aria-current=page]{color:var(--color-point50)}
+	/* 밑줄은 늘 깔아 두고 가운데에서 양쪽으로 펴서 보인다 */
+	.gnb:not(.is_open) > ul > li > a::after,.gnb:not(.is_open) > ul > li > a[aria-current=page]::after{content:"";position:absolute;right:var(--gap-24);bottom:-0.1rem;left:var(--gap-24);height:0.3rem;background-color:var(--color-point50);transform:scaleX(0);transition:transform 0.4s cubic-bezier(0.22,1,0.36,1)}
+	.gnb:not(.is_open) > ul > li:hover > a::after,.gnb:not(.is_open) > ul > li.is_open > a::after,.gnb:not(.is_open) > ul > li > a[aria-current=page]::after{transform:none}
+
+	/* 흰 배경판과 세로선은 네 메뉴가 하나를 같이 쓴다. 메뉴를 옮기면 내용만 바뀌고 판 높이(--lnb-h, common.js 가 잰다)가 따라 움직인다 */
+	.gnb:not(.is_open) > ul{--lnb-max:calc(100vh - var(--masthead-h) - var(--header-h));--lnb-ease:0.45s cubic-bezier(0.22,1,0.36,1)}
+	.gnb:not(.is_open) > ul::before,.gnb:not(.is_open) > ul::after{content:"";visibility:hidden;position:absolute;top:100%;left:0;z-index:199;height:var(--lnb-h,0);max-height:var(--lnb-max);transition:height var(--lnb-ease),visibility 0s 0.45s}
+	.gnb:not(.is_open) > ul::before{right:0;background-color:var(--color-gray00);box-shadow:0 1.2rem 2.4rem rgba(0,0,0,0.08)}
+	.gnb:not(.is_open) > ul::after{width:calc(var(--wide-spacing) + var(--gnb-start));border-right:0.1rem solid var(--color-gray20)}
+	.gnb:not(.is_open) > ul.is_active::before,.gnb:not(.is_open) > ul.is_active::after{visibility:visible;transition:height var(--lnb-ease),visibility 0s}
+	.gnb:not(.is_open) .lnb_panel{display:flex;align-items:flex-start;visibility:hidden;position:absolute;top:100%;right:0;left:0;z-index:200;height:var(--lnb-h,0);max-height:var(--lnb-max);overflow-x:hidden;overflow-y:auto;scrollbar-width:none;pointer-events:none;transition:height var(--lnb-ease),visibility 0s 0.45s}
+	/* 여는 조건은 스크립트가 정한다. CSS :hover 로 열면 터치에서 못 연다 */
+	.gnb:not(.is_open) > ul > li.is_open .lnb_panel{visibility:visible;pointer-events:auto;transition:height var(--lnb-ease),visibility 0s}
+	/* 옆 메뉴로 옮길 때 앞 메뉴 글자가 새 글자와 겹쳐 보이지 않게 먼저 사라진다 (is_switch 는 common.js) */
+	.gnb:not(.is_open) > ul.is_switch > li:not(.is_open) .lnb_panel{opacity:0;transition:height var(--lnb-ease),opacity 0.12s ease,visibility 0s 0.12s}
+	.gnb:not(.is_open) > ul > li.is_open .lnb_intro > *,.gnb:not(.is_open) > ul > li.is_open .lnb > li{animation:lnbShow 0.45s cubic-bezier(0.22,1,0.36,1)}
+	.gnb .lnb_intro{flex:none;width:calc(var(--wide-spacing) + var(--gnb-start));padding:var(--gap-48) var(--gap-24) var(--gap-48) var(--wide-spacing);word-break:keep-all}
+	.gnb .lnb_intro .tit{font-size:var(--fs-heading-lg);font-weight:var(--fw-semibold);line-height:1.3;color:var(--color-gray90)}
+	.gnb .lnb_intro .desc{margin-top:var(--gap-12);font-size:var(--fs-body-sm);color:var(--color-gray60)}
+	.gnb:not(.is_open) .lnb{display:grid;flex:1 1 auto;grid-template-columns:repeat(5,minmax(0,1fr));align-content:start;align-items:start;gap:var(--gap-24) var(--gap-12);position:static;min-width:0;padding:var(--gap-40) var(--wide-spacing) var(--gap-48) var(--gap-48);border:0;border-radius:0;box-shadow:none}
+	/* 배경 · 글자색은 전환하지 않는다. 명암이 서로 뒤집혀 전환 중에는 글자가 묻히고, 형제끼리 옮겨 다니면 깜빡인다 */
+	.gnb:not(.is_open) .lnb > li > a{min-height:5.6rem;padding:var(--gap-8) var(--gap-20);border-radius:var(--br-md);background-color:var(--color-gray10);font-size:var(--fs-body-lg);font-weight:var(--fw-semibold);line-height:1.4;color:var(--color-gray90)}
+	/* 3차가 없는 메뉴는 바로 이동한다는 표시로 화살표를 붙인다 */
+	.gnb:not(.is_open) .lnb > li > a:only-child::after{content:"";flex:none;width:var(--icon-size-sm);height:var(--icon-size-sm);background-color:var(--color-gray50);-webkit-mask:var(--ico-arrow) center/contain no-repeat;mask:var(--ico-arrow) center/contain no-repeat;transform:rotate(-90deg);transition:transform 0.3s ease}
+	.gnb:not(.is_open) .lnb > li > a:hover,.gnb:not(.is_open) .lnb > li > a:focus-visible{background-color:var(--color-point80);color:var(--color-gray00)}
+	.gnb:not(.is_open) .lnb > li > a:only-child:hover::after,.gnb:not(.is_open) .lnb > li > a:only-child:focus-visible::after{background-color:var(--color-gray00);transform:translateX(0.4rem) rotate(-90deg)}
+	.gnb:not(.is_open) .depth3{padding:var(--gap-12) var(--gap-20) 0}
+	.gnb:not(.is_open) .depth3 a{padding:0.6rem 0;font-size:var(--fs-body-md);line-height:1.4;color:var(--color-gray80);transition:color 0.3s ease}
+	.gnb .depth3 a::before{display:none}
+	.gnb .lnb > li > a{white-space:normal;word-break:keep-all}
+	.gnb .depth3 a{padding-right:0;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+	.gnb .depth3 a:hover,.gnb .depth3 a:focus{color:var(--color-point50);text-decoration:underline}
+
+	/* 전체메뉴 — 햄버거를 누르면 같은 메뉴가 헤더까지 덮는 전체 화면으로 펼쳐진다. 화면을 네 칸으로 꽉 채워 나누고, 닫기(X)만 제자리에 남는다 */
+	/* 글자는 화면 폭을 따라 줄인다. 1차 2.8 ~ 4rem · 2차 1.7 ~ 2.2rem · 3차 1.5 ~ 1.7rem (폭 1025 ~ 1600). 그대로 두면 좁은 칸에서 메뉴 이름이 꺾인다 */
+	.gnb{--gnb-fs1:min(0.66rem + 2.087vw,4rem);--gnb-fs2:min(0.81rem + 0.87vw,2.2rem);--gnb-fs3:min(1.144rem + 0.348vw,1.7rem)}
+	.gnb.is_open{display:block;position:fixed;top:0;right:0;bottom:0;left:0;z-index:10;background-color:var(--color-gray00);animation:gnbOpen 0.6s cubic-bezier(0.65,0,0.35,1)}
+	#header .btn_gnb[aria-expanded=true]{position:relative;z-index:20;color:var(--color-gray90);transition:transform 0.4s ease}
+	#header .btn_gnb[aria-expanded=true]:hover{transform:rotate(90deg)}
+	/* 덮인 로고 · 버튼에 초점이 가지 않게 뺀다 */
+	#header.is_gnb_open .logo_area,#header.is_gnb_open .btn_lang,#header.is_gnb_open .btn_srch{display:none}
+
+	/* 아래에 흐르는 영문. 메뉴 글자 뒤에 깔리고 화면 아래 끝에 걸쳐 잘린다. 낮은 화면은 맨 아래 메뉴와 겹치지 않게 남는 높이만큼 줄인다 */
+	.gnb.is_open .gnb_flow{display:block;position:absolute;right:0;bottom:0;left:0;overflow:hidden;font-size:clamp(6rem,min(50vh - 24rem,10.7vw),16rem);pointer-events:none}
+	.gnb_flow .track{display:flex;width:max-content;margin-bottom:-0.36em;animation:gnbFlow 80s linear infinite}
+	.gnb_flow span{padding-right:0.3em;font-family:var(--font-family-point);font-weight:var(--fw-semibold);line-height:1;white-space:nowrap;color:var(--color-gray10)}
+	.gnb.is_open > ul{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:0;height:100%;overflow-y:auto}
+	.gnb.is_open > ul > li{position:relative;padding:calc(var(--masthead-h) + var(--header-h) + var(--gap-24)) var(--gap-24) var(--gap-40) clamp(2.4rem,3.2vw,8rem)}
+	/* 칸 선은 열릴 때 그어진다. 첫째 · 셋째는 위에서 내려오고 가운데는 아래에서 올라온다 */
+	.gnb.is_open > ul > li + li::before{content:"";position:absolute;top:0;bottom:0;left:0;width:0.1rem;background-color:var(--color-gray20);transform-origin:top;animation:gnbLine 1s cubic-bezier(0.65,0,0.35,1) 0.3s backwards}
+	.gnb.is_open > ul > li:nth-child(3)::before{transform-origin:bottom}
+	.gnb.is_open .lnb_intro{display:none}
+	/* 글자는 왼쪽 칸부터 차례로 올라온다 */
+	.gnb.is_open > ul > li > *{animation:gnbItem 0.8s cubic-bezier(0.22,1,0.36,1) calc(0.3s + var(--i,0) * 0.1s) backwards}
+	.gnb.is_open > ul > li:nth-child(2){--i:1}
+	.gnb.is_open > ul > li:nth-child(3){--i:2}
+	.gnb.is_open > ul > li:nth-child(4){--i:3}
+
+	.gnb.is_open > ul > li > a,.gnb.is_open > ul > li:hover > a,.gnb.is_open > ul > li.is_open > a{height:auto;padding:0;font-size:var(--gnb-fs1);line-height:1.3;color:var(--color-gray90)}
+	.gnb.is_open .lnb{display:block;position:static;min-width:0;background-color:transparent;padding:var(--gap-40) 0 0;border:0;border-radius:0;box-shadow:none}
+	.gnb.is_open .lnb > li > a{justify-content:flex-start;gap:var(--gap-8);padding:var(--gap-8) 0;font-size:var(--gnb-fs2);font-weight:var(--fw-semibold);line-height:1.4;color:var(--color-gray90);transition:color 0.3s ease,transform 0.3s ease}
+	.gnb.is_open .lnb > li > a::after{content:"";flex:none;width:var(--icon-size-md);height:var(--icon-size-md);background-color:currentColor;-webkit-mask:var(--ico-arrow_right) center/contain no-repeat;mask:var(--ico-arrow_right) center/contain no-repeat;opacity:0;transform:translateX(-0.8rem);transition:opacity 0.3s ease,transform 0.3s ease}
+	.gnb.is_open .lnb > li > a:hover,.gnb.is_open .lnb > li > a:focus{background-color:transparent;color:var(--color-point50);transform:translateX(0.6rem)}
+	.gnb.is_open .lnb > li > a:hover::after,.gnb.is_open .lnb > li > a:focus::after{opacity:1;transform:none}
+	.gnb.is_open .depth3{padding:0 0 var(--gap-16)}
+	.gnb.is_open .depth3 a{padding:0.4rem 0;font-size:var(--gnb-fs3);color:var(--color-gray70);transition:color 0.3s ease}
+	.gnb.is_open .depth3 a:hover,.gnb.is_open .depth3 a:focus{color:var(--color-point50);text-decoration:underline}
+}
+/* 좁은 PC 폭 — 칸 안 여백을 줄여 메뉴 이름이 덜 꺾이게 한다 */
+@media (min-width:1025px) and (max-width:1300px){
+	.gnb.is_open > ul > li{padding-right:var(--gap-12)}
+}
+
+/* 낮은 노트북 화면 — 한 화면에 더 담기게 한 단계 줄인다 */
+@media (min-width:1025px) and (max-height:900px){
+	.gnb.is_open > ul > li{padding-top:calc(var(--masthead-h) + var(--header-h));padding-bottom:var(--gap-24)}
+	.gnb.is_open > ul > li > a,.gnb.is_open > ul > li:hover > a,.gnb.is_open > ul > li.is_open > a{font-size:min(var(--gnb-fs1),3.2rem)}
+	.gnb.is_open .lnb{padding-top:var(--gap-16)}
+	.gnb.is_open .lnb > li > a{padding:0.4rem 0;font-size:min(var(--gnb-fs2),1.9rem)}
+	.gnb.is_open .depth3{padding-bottom:var(--gap-4)}
+	.gnb.is_open .depth3 a{padding-top:0.1rem;padding-bottom:0.1rem;font-size:1.5rem}
+}
+/* 메뉴판 칸 수 — 폭이 줄면 3차 이름이 덜 꺾이게 칸을 줄인다 */
+@media (min-width:1025px) and (max-width:1500px){
+	.gnb:not(.is_open) .lnb{grid-template-columns:repeat(4,minmax(0,1fr));padding-left:var(--gap-32)}
+}
+@media (min-width:1025px) and (max-width:1200px){
+	.gnb{--gnb-start:23.9rem}
+	.gnb:not(.is_open) .lnb{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@keyframes lnbShow{
+	0%{opacity:0;transform:translateY(1.2rem)}
+	100%{opacity:1;transform:none}
+}
+@keyframes gnbOpen{
+	0%{clip-path:inset(0 0 100% 0)}
+	100%{clip-path:inset(0 0 0 0)}
+}
+@keyframes gnbLine{
+	0%{transform:scaleY(0)}
+	100%{transform:none}
+}
+@keyframes gnbFlow{
+	0%{transform:none}
+	100%{transform:translateX(-50%)}
+}
+@keyframes gnbItem{
+	0%{opacity:0;transform:translateY(4rem)}
+	100%{opacity:1;transform:none}
+}
+@media (min-width:1025px) and (prefers-reduced-motion:reduce){
+	.gnb.is_open,.gnb.is_open > ul > li > *,.gnb.is_open > ul > li + li::before,.gnb_flow .track{animation:none}
+	.gnb:not(.is_open) > ul > li.is_open .lnb_intro > *,.gnb:not(.is_open) > ul > li.is_open .lnb > li{animation:none}
+	.gnb:not(.is_open) > ul > li > a,.gnb:not(.is_open) > ul > li > a::after,.gnb:not(.is_open) > ul::before,.gnb:not(.is_open) > ul::after,.gnb:not(.is_open) > ul.is_active::before,.gnb:not(.is_open) > ul.is_active::after,.gnb:not(.is_open) > ul.is_switch > li:not(.is_open) .lnb_panel,.gnb:not(.is_open) .lnb_panel,.gnb:not(.is_open) > ul > li.is_open .lnb_panel,.gnb:not(.is_open) .lnb a,.gnb:not(.is_open) .lnb a::after{transition:none}
+	.gnb.is_open .lnb > li > a,.gnb.is_open .lnb > li > a::after,#header .btn_gnb[aria-expanded=true]{transition:none}
+}
+
+@media (max-width:1024px){
+	/* 모바일 메뉴 — 오른쪽에서 열리는 서랍. 화면 밖에 두었다가 밀어 넣으면 모바일 브라우저에서 좌우 스크롤이 생겨 제자리에서 clip-path 로 연다. 1차를 누르면 하위 메뉴가 펴진다. 닫혀 있으면 visibility 로 Tab 순서에서도 빠진다.
+	   닫기(X)는 헤더의 햄버거가 바뀐 것이고, ENG 는 메뉴가 열려야 나온다. 둘 다 서랍 위로 올라온다 */
+	.gnb{display:flex;visibility:hidden;flex-direction:column;position:fixed;top:0;right:0;bottom:0;z-index:10;width:min(100% - 4.8rem,40rem);background-color:var(--color-gray00);clip-path:inset(0 0 0 100%);transition:clip-path 0.4s cubic-bezier(0.22,1,0.36,1),visibility 0s 0.4s}
+	.gnb.is_open{visibility:visible;clip-path:inset(0);transition:clip-path 0.4s cubic-bezier(0.22,1,0.36,1),visibility 0s}
+	#header{--drawer-h:5.6rem}
+	.gnb::before{content:"";flex:none;height:var(--drawer-h);border-bottom:0.1rem solid var(--color-gray20);background-color:#eef2f7}
+	/* 서랍 밖을 덮는 딤. 누르면 닫힌다 (common.js) */
+	#header::after{content:"";visibility:hidden;position:fixed;inset:0;z-index:9;background-color:rgba(0,0,0,0.5);opacity:0;transition:opacity 0.4s ease,visibility 0s 0.4s}
+	#header.is_gnb_open::after{visibility:visible;opacity:1;transition:opacity 0.4s ease,visibility 0s}
+	/* 버튼은 헤더 줄(누리집 띠 아래)에 있다. 그만큼 올려 서랍 위 칸 가운데에 맞춘다 */
+	#header.is_gnb_open .util_area{position:relative;top:calc((var(--drawer-h) - var(--header-h)) / 2 - var(--masthead-h));z-index:20;color:var(--color-gray90)}
+	#header.is_gnb_open .btn_srch{display:none}
+
+	.gnb > ul{display:block;flex:1 1 auto;min-height:0;padding:0 var(--inner-spacing) var(--gap-40);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
+	.gnb > ul > li{border-bottom:0.1rem solid var(--color-gray20);transition:padding 0.3s ease}
+	.gnb > ul > li.is_open{padding-bottom:var(--gap-16)}
+	.gnb > ul > li > a{justify-content:space-between;height:auto;padding:var(--gap-16) 0.8rem;font-size:var(--fs-body-lg);line-height:1.5;color:var(--color-gray90)!important}
+	.gnb > ul > li > a::after,.gnb > ul > li > a[aria-current=page]::after{content:"";flex:none;position:static;width:var(--icon-size-md);height:var(--icon-size-md);background-color:var(--color-gray50);-webkit-mask:var(--ico-arrow) center/contain no-repeat;mask:var(--ico-arrow) center/contain no-repeat;transition:transform 0.3s ease}
+	.gnb > ul > li.is_open > a{color:var(--color-point50)!important}
+	.gnb > ul > li.is_open > a::after{background-color:currentColor;transform:rotate(180deg)}
+
+	/* 높이 auto 에는 트랜지션이 걸리지 않아 grid 줄 높이(0fr → 1fr)로 편다 */
+	.gnb .lnb_panel{display:grid;visibility:hidden;grid-template-rows:0fr;transition:grid-template-rows 0.3s ease,visibility 0s 0.3s}
+	.gnb > ul > li.is_open .lnb_panel{visibility:visible;grid-template-rows:1fr;transition:grid-template-rows 0.3s ease,visibility 0s}
+	.gnb .lnb_intro{display:none}
+	.gnb .lnb{display:block;position:static;min-width:0;min-height:0;padding:0;overflow:hidden;border:0;border-radius:var(--br-lg);background-color:var(--color-gray10);box-shadow:none}
+	/* 안쪽 여백을 .lnb 에 주면 접혀도 그만큼 남는다 */
+	.gnb .lnb > li:first-child{padding-top:var(--gap-12)}
+	.gnb .lnb > li:last-child{padding-bottom:var(--gap-12)}
+	.gnb .lnb > li > a{padding:var(--gap-8) var(--gap-20);line-height:1.5;color:var(--color-gray80);white-space:normal;word-break:keep-all}
+	.gnb .lnb > li > a:hover,.gnb .lnb > li > a:focus{background-color:transparent;color:var(--color-point50)}
+	.gnb .depth3{padding:0 var(--gap-20) var(--gap-8)}
+	.gnb .depth3 a{white-space:normal;word-break:keep-all}
+}
+/* 작은 폰은 옆으로 비칠 자리가 없어 화면을 꽉 채운다 */
+@media (max-width:375px){
+	.gnb{width:100%}
+}
+@media (max-width:1024px) and (prefers-reduced-motion:reduce){
+	.gnb,.gnb.is_open,#header::after,#header.is_gnb_open::after,.gnb > ul > li,.gnb > ul > li > a::after,.gnb .lnb_panel,.gnb > ul > li.is_open .lnb_panel{transition:none}
+}
+
+/* 푸터 */
+#footer{background-color:var(--color-gray00);word-break:keep-all}
+
+/* 관련 기관 — 위로 펼쳐지는 목록 */
+#footer .family_area{border-top:0.1rem solid var(--color-border);border-bottom:0.1rem solid var(--color-border)}
+#footer .family_area .inner{display:flex}
+#footer .family_box{position:relative;flex:1 1 0;border-right:0.1rem solid var(--color-border)}
+#footer .family_box:first-child{border-left:0.1rem solid var(--color-border)}
+#footer .btn_family{display:flex;align-items:center;justify-content:space-between;gap:var(--gap-8);width:100%;height:5.6rem;padding:0 var(--gap-24);font-size:var(--fs-body-md);color:var(--color-gray90);text-align:left}
+#footer .btn_family::after{content:"";flex:none;transition:transform 0.3s ease;display:inline-block;width:var(--icon-size-md);height:var(--icon-size-md);background-color:var(--color-gray80);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-image:var(--ico-add);mask-image:var(--ico-add)}
+#footer .btn_family[aria-expanded=true]::after{transform:rotate(45deg)}
+#footer .family_list{position:absolute;right:-0.1rem;bottom:100%;left:-0.1rem;z-index:10;max-height:30rem;padding:var(--gap-8) 0;overflow-y:auto;border:0.1rem solid var(--color-border);background-color:var(--color-gray00)}
+#footer .family_list a{display:block;padding:var(--gap-8) var(--gap-24);font-size:var(--fs-body-sm);color:var(--color-gray70)}
+#footer .family_list a:hover,#footer .family_list a:focus{background-color:var(--color-gray05);color:var(--color-gray90)}
+
+#footer .footer_wrap{padding:var(--gap-40) 0 var(--gap-24);background-color:var(--color-bg-gray)}
+#footer .footer_wrap .inner{display:flex;flex-direction:column;gap:var(--gap-40)}
+#footer .f_logo img{width:auto;height:5.9rem}
+#footer .f_info{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--gap-16)}
+#footer address{display:flex;flex-direction:column;gap:var(--gap-16);font-size:var(--fs-body-md);color:var(--color-gray70)}
+#footer .lst_tel{display:flex;flex-direction:column;gap:var(--gap-8)}
+#footer .lst_tel li{display:flex;gap:var(--gap-8)}
+#footer .lst_tel .team{font-weight:var(--fw-semibold)}
+#footer .f_sns{display:flex;gap:var(--gap-8)}
+#footer .f_sns a{display:flex;align-items:center;justify-content:center;width:4rem;height:4rem;border:0.1rem solid var(--color-border);border-radius:var(--br-full);color:var(--color-gray80)}
+#footer .f_sns a::before{content:"";display:inline-block;width:var(--icon-size-lg);height:var(--icon-size-lg);background-color:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+#footer .f_sns .ico_blog::before{-webkit-mask-image:var(--ico-blog);mask-image:var(--ico-blog)}
+#footer .f_sns .ico_facebook::before{-webkit-mask-image:var(--ico-facebook);mask-image:var(--ico-facebook)}
+#footer .f_sns .ico_youtube::before{-webkit-mask-image:var(--ico-youtube);mask-image:var(--ico-youtube)}
+#footer .f_sns a:hover,#footer .f_sns a:focus{border-color:var(--color-gray80)}
+#footer .f_bottom_area{display:flex;align-items:center;justify-content:space-between;gap:var(--gap-40);padding-top:var(--gap-16);border-top:0.1rem solid var(--color-border)}
+#footer .f_link{display:flex;flex-wrap:wrap;gap:var(--gap-8)}
+#footer .f_link a{padding:0 var(--gap-2);font-size:var(--fs-body-sm);color:var(--color-gray70)}
+#footer .f_link a:hover,#footer .f_link a:focus{text-decoration:underline}
+#footer .f_link .is_strong{font-weight:var(--fw-semibold);color:var(--color-gray90)}
+#footer .copyright{flex:none;font-size:var(--fs-body-sm);color:var(--color-gray70)}
+
+/* 상위 기관 표시 띠 */
+#footer .identifier_area{background-color:var(--color-gray90)}
+#footer .identifier_area .inner{display:flex;align-items:center;gap:var(--gap-8);height:4rem}
+#footer .identifier_area .logo{width:auto;height:var(--icon-size-lg)}
+#footer .identifier_area .txt{font-size:var(--fs-body-sm);color:var(--color-gray00)}
+
+@media (max-width:1024px){
+	#footer .family_area .inner{flex-direction:column;padding:0}
+	#footer .family_box,#footer .family_box:first-child{border:0;border-bottom:0.1rem solid var(--color-border)}
+	#footer .family_list{position:static;border:0}
+	#footer .f_info,#footer .f_bottom_area{flex-direction:column;align-items:flex-start}
+	#footer .f_bottom_area{gap:var(--gap-16)}
+	#footer .identifier_area .inner{height:auto;padding-top:var(--gap-8);padding-bottom:var(--gap-8)}
+}
+@media (max-width:768px){
+	/* 관련 기관 글자를 아래 본문과 같은 선에서 시작한다 */
+	#footer .btn_family{height:4.8rem;padding:0 var(--inner-spacing);font-size:var(--fs-body-sm)}
+	#footer .family_list a{padding:var(--gap-8) var(--inner-spacing)}
+	#footer .footer_wrap{padding:var(--gap-32) 0 var(--gap-20)}
+	#footer .footer_wrap .inner{gap:var(--gap-24)}
+	#footer .f_logo img{height:4.4rem}
+	#footer address{gap:var(--gap-12);font-size:var(--fs-body-sm)}
+	#footer .lst_tel{gap:0}
+	#footer .lst_tel li{align-items:center}
+	#footer .lst_tel .tel{padding:var(--gap-4) 0}
+	#footer .f_sns a{width:4.4rem;height:4.4rem}
+	#footer .f_bottom_area{gap:var(--gap-8)}
+	#footer .f_link{gap:0 var(--gap-12)}
+	#footer .f_link a{display:block;padding:var(--gap-8) 0}
+	#footer .f_link a,#footer .copyright,#footer .identifier_area .txt{font-size:var(--fs-body-xsm)}
+}
+/* 로고 옆 자리가 좁아 문구가 꺾인다. 로고 아래로 내려 한 줄로 둔다 */
+@media (max-width:480px){
+	#footer .identifier_area .inner{flex-direction:column;align-items:flex-start;gap:var(--gap-4);padding-top:var(--gap-12);padding-bottom:var(--gap-12)}
+}
+
+/* 본문 가로 폭 래퍼 */
+.inner{width:100%;max-width:164.8rem;margin:0 auto;padding:0 var(--inner-spacing)}
